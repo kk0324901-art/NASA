@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Global Plant Blooming Events 🌸</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+
+    <!-- Leaflet CSS for map -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-sA+RYnxAIFcEiIOniswhXkptSDBdUG7WFGa7uwb3vY8="
+        crossorigin=""
+    />
+</head>
+<body>
+    <header>
+        <h1>Global Plant Blooming Events 🌺</h1>
+        <p>Visualize and add blooming events worldwide</p>
+    </header>
+
+    <main>
+        <section id="map-container">
+            <div id="map"></div>
+        </section>
+
+        <section id="add-event">
+            <h2>Add New Blooming Event</h2>
+            <form id="event-form">
+                <label for="species">Species*</label>
+                <input type="text" id="species" name="species" required />
+
+                <label for="location">Location Name*</label>
+                <input type="text" id="location" name="location" required />
+
+                <label for="event_date">Date of Blooming*</label>
+                <input type="date" id="event_date" name="event_date" required />
+
+                <label for="latitude">Latitude*</label>
+                <input type="number" id="latitude" name="latitude" step="any" required />
+
+                <label for="longitude">Longitude*</label>
+                <input type="number" id="longitude" name="longitude" step="any" required />
+
+                <label for="details">Details</label>
+                <textarea id="details" name="details" rows="3"></textarea>
+
+                <button type="submit">Add Event</button>
+            </form>
+            <div id="form-message"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Powered by NASA Earth Observations and Leaflet.js | Hackathon Project</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-o9N1j6k1NHRa9uQrLnJxrMnjCG58l4EwQnUtkPp8JH0="
+        crossorigin=""
+    ></script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
